@@ -40,7 +40,7 @@ class SectionHeader extends StatelessWidget {
               child: Text(
                 'View All',
                 style: getTextMedium(
-                  colors: AppColors.secondaryGreen,
+                  colors: AppColors.black,
                   size: 14.sp,
                 ),
               ),

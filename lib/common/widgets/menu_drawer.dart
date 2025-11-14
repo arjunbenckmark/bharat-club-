@@ -165,24 +165,29 @@ class _CustomMenuDrawerState extends State<CustomMenuDrawer>
                   builder: (context, child) {
                     return Transform.scale(
                       scale: _logoAnimation.value,
-                      child: Image.asset(
-                        currentLogo,
-                        width: 200.w,
-                        height: 60.h,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Icon(
-                            Icons.precision_manufacturing_outlined,
-                            size: 28.sp,
-                            color: AppColors.white,
-                          );
-                        },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(
+                          12.r,
+                        ), // <-- Rounded Corners
+                        child: Image.asset(
+                          currentLogo,
+                          width: 200.w,
+                          height: 60.h,
+                          fit:
+                              BoxFit.cover, // use cover for better edge fitting
+                          errorBuilder: (context, error, stackTrace) {
+                            return Icon(
+                              Icons.precision_manufacturing_outlined,
+                              size: 28.sp,
+                              color: AppColors.white,
+                            );
+                          },
+                        ),
                       ),
                     );
                   },
                 ),
               ),
-
               // Menu Items
               Expanded(
                 child: ListView.builder(

@@ -11,6 +11,7 @@ class ProfileUpdateRequest {
     String? designation,
     String? location,
     String? companyWebsite,
+    String? membershipId,
     String? linkedinUrl,
     String? childOne,
     String? childTwo,

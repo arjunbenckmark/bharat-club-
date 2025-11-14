@@ -13,12 +13,12 @@ import '../../../data/mode/registration/registration_request.dart';
 import '../../../data/mode/registration/registration_response.dart';
 import '../../../data/remote/api_call/api_impl.dart';
 import '../../../data/remote/web_response.dart';
+import '../../../utils/device_info_helper.dart';
 
 class LoginScreenController extends GetxController {
   late final TextEditingController mEmailController;
   late final TextEditingController mPasswordController;
 
-  // Form key to manage validation
   final formKey = GlobalKey<FormState>();
 
   RxBool emailValidator = false.obs;
@@ -29,15 +29,18 @@ class LoginScreenController extends GetxController {
   RxString sePasswordValidator = (sPasswordError.tr).obs;
   RxBool isLoading = false.obs;
 
-  // Add these for form validation errors
   RxString emailError = ''.obs;
   RxString passwordError = ''.obs;
+
+  // Device ID
+  RxString deviceId = ''.obs;
 
   @override
   void onInit() {
     super.onInit();
     mEmailController = TextEditingController();
     mPasswordController = TextEditingController();
+    _initializeDeviceInfo();
   }
 
   @override
@@ -51,7 +54,17 @@ class LoginScreenController extends GetxController {
     super.onClose();
   }
 
-  // Email validation method
+  /// Initialize device information
+  Future<void> _initializeDeviceInfo() async {
+    try {
+      deviceId.value = await DeviceInfoHelper.getDeviceId();
+      debugPrint('Device ID initialized: ${deviceId.value}');
+    } catch (e) {
+      debugPrint('Error initializing device info: $e');
+      deviceId.value = 'ERROR';
+    }
+  }
+
   String? validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
       emailError.value = 'Email is required';
@@ -59,8 +72,6 @@ class LoginScreenController extends GetxController {
     }
 
     final trimmedValue = value.trim();
-
-    // Basic email regex pattern
     final emailRegex = RegExp(
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
     );
@@ -70,7 +81,6 @@ class LoginScreenController extends GetxController {
       return emailError.value;
     }
 
-    // Additional checks
     if (trimmedValue.length < 5) {
       emailError.value = 'Email is too short';
       return emailError.value;
@@ -85,7 +95,6 @@ class LoginScreenController extends GetxController {
     return null;
   }
 
-  // Password validation method
   String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
       passwordError.value = 'Password is required';
@@ -106,21 +115,23 @@ class LoginScreenController extends GetxController {
     return null;
   }
 
-  // Handle login with validation
-  void handleLogin() {
-    // Clear previous errors
+  void handleLogin() async {
     emailError.value = '';
     passwordError.value = '';
 
-    // Validate manually
+    // Capture and print device ID when login button is pressed
+    deviceId.value = await DeviceInfoHelper.getDeviceId();
+
+    debugPrint('==========================================');
+    debugPrint('LOGIN BUTTON PRESSED');
+    debugPrint('Device ID: ${deviceId.value}');
+    debugPrint('==========================================');
+
     final emailValidationError = validateEmail(mEmailController.text);
     final passwordValidationError = validatePassword(mPasswordController.text);
 
     if (emailValidationError != null || passwordValidationError != null) {
-      // Trigger form validation to show errors
       formKey.currentState?.validate();
-
-      // Show error snackbar
       Get.snackbar(
         'Validation Error',
         'Please fill all fields correctly',
@@ -130,7 +141,6 @@ class LoginScreenController extends GetxController {
         duration: const Duration(seconds: 2),
       );
     } else {
-      // Form is valid, proceed with login
       validateUserLogin();
     }
   }
@@ -201,7 +211,6 @@ class LoginScreenController extends GetxController {
   String errorMessage = "";
 
   void validateUserLogin() async {
-    // Show loading
     isLoading.value = true;
     await loginApi(RegistrationRequestType.NORMAL_LOGIN.name);
   }
@@ -216,6 +225,8 @@ class LoginScreenController extends GetxController {
                 RegistrationRequest mRegistrationRequest = RegistrationRequest(
                   email: mEmailController.text,
                   password: mPasswordController.text,
+                  deviceId: deviceId.value, 
+
                   name: "",
                   profile: "",
                   mobile: "",
@@ -225,7 +236,6 @@ class LoginScreenController extends GetxController {
                 WebResponseSuccess mWebResponseSuccess = await AllApiImpl()
                     .postLogin(mRegistrationRequest);
 
-                // Hide loading after API response
                 isLoading.value = false;
 
                 if (mWebResponseSuccess.statusCode ==
@@ -242,6 +252,10 @@ class LoginScreenController extends GetxController {
                   await SharedPrefs().setUserDetails(
                     jsonEncode(mRegistrationResponse.data!.user),
                   );
+
+                  // Save device ID
+                  await SharedPrefs().setDeviceId(deviceId.value);
+
                   if (mRegistrationResponse.data!.user != null) {
                     if ((mRegistrationResponse.data?.user?.loginStatus ?? 0) ==
                         0) {
@@ -259,14 +273,12 @@ class LoginScreenController extends GetxController {
                     );
                   }
                 } else {
-                  // Handle non-200 status codes
                   AppAlert.showSnackBar(
                     Get.context!,
                     'Invalid credentials. Please try again.',
                   );
                 }
               } catch (e) {
-                // Hide loading on error
                 isLoading.value = false;
                 AppAlert.showSnackBar(
                   Get.context!,
@@ -275,7 +287,6 @@ class LoginScreenController extends GetxController {
                 print('Login API Error: $e');
               }
             } else {
-              // Hide loading when no internet
               isLoading.value = false;
               AppAlert.showSnackBar(
                 Get.context!,
@@ -284,7 +295,6 @@ class LoginScreenController extends GetxController {
             }
           })
           .catchError((error) {
-            // Hide loading on connection check error
             isLoading.value = false;
             AppAlert.showSnackBar(
               Get.context!,
@@ -293,7 +303,6 @@ class LoginScreenController extends GetxController {
             print('Connection Error: $error');
           });
     } catch (e) {
-      // Hide loading on any unexpected error
       isLoading.value = false;
       AppAlert.showSnackBar(
         Get.context!,

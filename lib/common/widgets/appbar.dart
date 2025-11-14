@@ -32,7 +32,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         elevation: 4,
         title: Text(
           title,
-          style: getTextSemiBold(size: 25.sp, colors: AppColors.white),
+          style: getTextSemiBold(size: 23.sp, colors: AppColors.white),
         ),
         centerTitle: true,
         leading: showBack

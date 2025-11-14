@@ -14,8 +14,6 @@ import '../controller/profile_controller.dart';
 
 class EditAccountScreen extends GetView<ProfileController> {
   const EditAccountScreen({super.key});
-
-  // Validation methods
   String? _validateUsername(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Username is required';
@@ -48,21 +46,93 @@ class EditAccountScreen extends GetView<ProfileController> {
 
     final trimmedValue = value.trim();
 
-    // Basic email regex pattern
+    // Check minimum length
+    if (trimmedValue.length < 5) {
+      return 'Email is too short';
+    }
+
+    // Check maximum length (RFC 5321)
+    if (trimmedValue.length > 254) {
+      return 'Email is too long';
+    }
+
+    // Enhanced email regex pattern
+    // This pattern ensures:
+    // - Valid characters in local part (before @)
+    // - Exactly one @ symbol
+    // - Valid domain name
+    // - Valid TLD (2-6 characters)
+    // - No consecutive dots
+    // - No dots at start/end of local part
     final emailRegex = RegExp(
-      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+      r'^[a-zA-Z0-9]+([._-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9]+([.-]?[a-zA-Z0-9]+)*\.[a-zA-Z]{2,6}$',
     );
 
     if (!emailRegex.hasMatch(trimmedValue)) {
       return 'Please enter a valid email address';
     }
 
-    if (trimmedValue.length < 5) {
-      return 'Email is too short';
+    // Additional checks for common mistakes
+
+    // Check for multiple @ symbols
+    if (trimmedValue.split('@').length != 2) {
+      return 'Email must contain exactly one @ symbol';
     }
 
-    if (trimmedValue.length > 254) {
-      return 'Email is too long';
+    // Split email into local and domain parts
+    final parts = trimmedValue.split('@');
+    final localPart = parts[0];
+    final domainPart = parts[1];
+
+    // Validate local part (before @)
+    if (localPart.isEmpty) {
+      return 'Email address cannot start with @';
+    }
+
+    if (localPart.length > 64) {
+      return 'Email local part is too long';
+    }
+
+    if (localPart.startsWith('.') || localPart.endsWith('.')) {
+      return 'Email cannot start or end with a dot';
+    }
+
+    if (localPart.contains('..')) {
+      return 'Email cannot contain consecutive dots';
+    }
+
+    // Validate domain part (after @)
+    if (domainPart.isEmpty) {
+      return 'Email must have a domain after @';
+    }
+
+    if (!domainPart.contains('.')) {
+      return 'Email must have a valid domain with extension';
+    }
+
+    if (domainPart.startsWith('.') || domainPart.endsWith('.')) {
+      return 'Domain cannot start or end with a dot';
+    }
+
+    if (domainPart.contains('..')) {
+      return 'Domain cannot contain consecutive dots';
+    }
+
+    // Check if domain has valid TLD
+    final domainParts = domainPart.split('.');
+    final tld = domainParts.last;
+
+    if (tld.length < 2 || tld.length > 6) {
+      return 'Invalid domain extension';
+    }
+
+    if (!RegExp(r'^[a-zA-Z]+$').hasMatch(tld)) {
+      return 'Domain extension must contain only letters';
+    }
+
+    // Check for spaces (shouldn't exist after trim, but extra safety)
+    if (trimmedValue.contains(' ')) {
+      return 'Email cannot contain spaces';
     }
 
     return null;
@@ -72,10 +142,7 @@ class EditAccountScreen extends GetView<ProfileController> {
     if (value == null || value.trim().isEmpty) {
       return 'Phone number is required';
     }
-
     final trimmedValue = value.trim();
-
-    // Check if it contains only numbers
     if (!RegExp(AppUtilConstants.patternOnlyNumber).hasMatch(trimmedValue)) {
       return 'Phone number can only contain numbers';
     }

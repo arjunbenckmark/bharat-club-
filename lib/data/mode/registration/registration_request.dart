@@ -1,8 +1,3 @@
-//name:muthu
-// mobile:9078675645
-// email:partha.paul007@gmail.com
-// profile:https://lh3.googleusercontent.com/a/ACg8ocIBKFmFRW_QmHemhgZIREXw7esuyKmuTsAUiRcDMUZMaVvq_ZIdFQ=s96-c
-// type:NORMAL_LOGIN
 enum RegistrationRequestType { GOOGLE_LOGIN, NORMAL_LOGIN }
 
 class RegistrationRequest {
@@ -13,6 +8,7 @@ class RegistrationRequest {
     String? password,
     String? profile,
     String? type,
+    String? deviceId,          // <-- NEW FIELD
   }) {
     _name = name;
     _mobile = mobile;
@@ -20,15 +16,13 @@ class RegistrationRequest {
     _password = password;
     _profile = profile;
     _type = type;
+    _deviceId = deviceId;      // <-- NEW FIELD
   }
 
   RegistrationRequest.fromJson(dynamic json) {
-    // _name = json['name'];
-    // _mobile = json['mobile'];
     _email = json['email'];
     _password = json['password'];
-    // _profile = json['profile'];
-    // _type = json['type'];
+    _deviceId = json['device_id']; // <-- GET FROM API IF NEEDED
   }
 
   String? _name;
@@ -37,27 +31,23 @@ class RegistrationRequest {
   String? _password;
   String? _profile;
   String? _type;
+  String? _deviceId;           // <-- NEW FIELD
 
   String? get name => _name;
-
   String? get mobile => _mobile;
-
   String? get email => _email;
-
   String? get password => _password;
-
   String? get profile => _profile;
-
   String? get type => _type;
+  String? get deviceId => _deviceId; // <-- GETTER
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    // map['name'] = _name;
-    // map['mobile'] = _mobile;
+
     map['email'] = _email;
     map['password'] = _password;
-    // map['profile'] = _profile;
-    // map['type'] = _type;
+    map['device_id'] = _deviceId;   // <-- IMPORTANT (SENDS TO BACKEND)
+
     return map;
   }
 }

@@ -41,6 +41,11 @@ class AppPages {
       page: () => ChangePasswordScreen(),
       transition: Transition.rightToLeftWithFade,
     ),
+    // GetPage(
+    //   name: AppRoutes.pinEntryPopup,
+    //   page: () => PinEntryOverlay(),
+    //   transition: Transition.rightToLeftWithFade,
+    // ),
     GetPage(
       name: AppRoutes.forgot,
       page: () => ForgotPasswordScreen(),

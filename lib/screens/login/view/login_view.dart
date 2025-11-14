@@ -95,9 +95,9 @@ class _LoginScreenState extends State<LoginScreen>
       body: Stack(
         children: [
           AnimatedBackgroundWidget(
-            primaryColor: AppColors.primaryGreen,
+            primaryColor: AppColors.secondaryGreen,
             secondaryColor: AppColors.tertiaryGreen,
-            particleColor: AppColors.primaryGreen,
+            particleColor: AppColors.secondaryGreen,
             child: Form(
               key: controller.formKey,
               child: LayoutBuilder(
@@ -170,29 +170,34 @@ class _LoginScreenState extends State<LoginScreen>
                         ),
                       ],
                     ),
-                    child: Image.asset(
-                      'assets/images/logo.png',
-                      height: 80.h,
-                      fit: BoxFit.contain,
-                      filterQuality: FilterQuality.high,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Icon(
-                          Icons.business,
-                          size: 80.h,
-                          color: AppColors.primaryGreen,
-                        );
-                      },
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        12.r,
+                      ), // <-- round the image
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        height: 80.h,
+                        fit: BoxFit.contain,
+                        filterQuality: FilterQuality.high,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(
+                            Icons.business,
+                            size: 80.h,
+                            color: AppColors.secondaryGreen,
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(height: 32.h),
-                Text(
-                  'Welcome Back',
-                  style: getTextBold(
-                    colors: AppColors.textPrimary,
-                    size: 32.sp,
-                  ),
-                ),
+                // Text(
+                //   'Welcome Back',
+                //   style: getTextBold(
+                //     colors: AppColors.textPrimary,
+                //     size: 32.sp,
+                //   ),
+                // ),
               ],
             ),
           ),
@@ -274,7 +279,7 @@ class _LoginScreenState extends State<LoginScreen>
                           controller.hidePassword.value
                               ? Icons.visibility_outlined
                               : Icons.visibility_off_outlined,
-                          color: AppColors.primaryGreen,
+                          color: AppColors.secondaryGreen,
                           size: 22.r,
                         ),
                         onPressed: controller.showPassword,
@@ -293,7 +298,7 @@ class _LoginScreenState extends State<LoginScreen>
                       child: Text(
                         'Forgot Password?',
                         style: getTextMedium(
-                          colors: AppColors.primaryGreen,
+                          colors: AppColors.secondaryGreen,
                           size: 14.sp,
                         ),
                       ),
@@ -342,7 +347,7 @@ class _LoginScreenState extends State<LoginScreen>
         textInputAction: textInputAction,
         onFieldSubmitted: onFieldSubmitted,
         style: getTextMedium(colors: AppColors.textPrimary, size: 16.sp),
-        cursorColor: AppColors.primaryGreen,
+        cursorColor: AppColors.secondaryGreen,
         validator: validator,
         decoration: InputDecoration(
           hintText: hintText,
@@ -352,7 +357,7 @@ class _LoginScreenState extends State<LoginScreen>
           ),
           prefixIcon: Container(
             margin: EdgeInsets.only(left: 16.w, right: 12.w),
-            child: Icon(icon, color: AppColors.primaryGreen, size: 22.r),
+            child: Icon(icon, color: AppColors.secondaryGreen, size: 22.r),
           ),
           suffixIcon: suffixIcon,
           filled: true,
@@ -371,7 +376,7 @@ class _LoginScreenState extends State<LoginScreen>
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(color: AppColors.primaryGreen, width: 2.5),
+            borderSide: BorderSide(color: AppColors.secondaryGreen, width: 2.5),
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16.r),
@@ -397,12 +402,12 @@ class _LoginScreenState extends State<LoginScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.primaryGreen, AppColors.secondaryGreen],
+            colors: [AppColors.secondaryGreen, AppColors.secondaryGreen],
           ),
           borderRadius: BorderRadius.circular(16.r),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primaryGreen.withOpacity(0.4),
+              color: AppColors.secondaryGreen.withOpacity(0.4),
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
@@ -453,7 +458,7 @@ class _LoginScreenState extends State<LoginScreen>
       width: double.infinity,
       height: 56.h,
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.primaryGreen, width: 2),
+        border: Border.all(color: AppColors.secondaryGreen, width: 2),
         borderRadius: BorderRadius.circular(16.r),
         color: AppColors.cardBackground,
       ),
@@ -468,7 +473,7 @@ class _LoginScreenState extends State<LoginScreen>
             child: Text(
               'Join Club',
               style: getTextSemiBold(
-                colors: AppColors.primaryGreen,
+                colors: AppColors.secondaryGreen,
                 size: 18.sp,
               ),
             ),

@@ -321,7 +321,7 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionTitle('Contact Information'),
+            _buildSectionTitle('Spouse Information'),
             SizedBox(height: 16.h),
 
             /// Name
@@ -375,19 +375,8 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
 
             SizedBox(height: 30.h),
             _buildSectionTitle('Children Information'),
-            SizedBox(height: 8.h),
-            Padding(
-              padding: EdgeInsets.only(left: 12.w, bottom: 16.h),
-              child: Text(
-                'Optional: Leave blank if not applicable',
-                style: getTextRegular(
-                  size: 12.sp,
-                  colors: Colors.grey.shade600,
-                ),
-              ),
-            ),
+            SizedBox(height: 16.h),
 
-            /// Child 1
             _buildInputField(
               label: 'Child One (Name / Age)',
               controller: controller.mChild1Controller.value,
@@ -397,8 +386,6 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
               keyboardType: TextInputType.text,
             ),
             SizedBox(height: 20.h),
-
-            /// Child 2
             _buildInputField(
               label: 'Child Two (Name / Age)',
               controller: controller.mChild2Controller.value,
@@ -408,8 +395,6 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
               keyboardType: TextInputType.text,
             ),
             SizedBox(height: 20.h),
-
-            /// Child 3
             _buildInputField(
               label: 'Child Three (Name / Age)',
               controller: controller.mChild3Controller.value,

@@ -19,5 +19,6 @@ class AppRoutes {
   static const qrScreen = '/qrScreen';
   static const qrCodeScanScreen = '/qrCodeScanScreen';
   static const qrSuccessScreen = '/qrSuccessScreen';
+  // static const pinEntryPopup = '/pinEntryPopup';
   static const privacyPolicy = '/privacyPolicy';
 }

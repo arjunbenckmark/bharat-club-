@@ -29,7 +29,6 @@ class HomeController extends GetxController {
   final _kCurve = Curves.easeIn;
   RxInt currentSponsorIndex = 0.obs;
 
-
   final PageController certificationsPageController = PageController(
     initialPage: 0,
   );
@@ -288,7 +287,16 @@ class HomeController extends GetxController {
   }
 
   void webView(String url) async {
-    final Uri _url = Uri.parse(url);
-    await launchUrl(_url);
+    String formattedUrl = url.trim();
+    if (!formattedUrl.startsWith('http://') &&
+        !formattedUrl.startsWith('https://')) {
+      formattedUrl = 'https://$formattedUrl';
+    }
+    final Uri uri = Uri.parse(formattedUrl);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      AppAlert.showSnackBar(Get.context!, 'Could not launch $formattedUrl');
+    }
   }
 }

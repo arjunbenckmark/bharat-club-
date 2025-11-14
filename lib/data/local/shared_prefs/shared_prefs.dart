@@ -11,6 +11,7 @@ class SharedPrefs {
   static final SharedPrefs _instance = SharedPrefs._internal();
 
   factory SharedPrefs() => _instance;
+  static const String _deviceIdKey = 'device_id';
 
   SharedPrefs._internal();
 
@@ -91,5 +92,26 @@ class SharedPrefs {
     await sharedPreferences?.remove(PrefConstants.token);
     await sharedPreferences?.remove(PrefConstants.sUserDetails);
     await sharedPreferences?.remove(PrefConstants.sLoginStatus);
+  }
+
+  Future<bool> setDeviceId(String deviceId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return await prefs.setString(_deviceIdKey, deviceId);
+    } catch (e) {
+      print('Error saving device ID: $e');
+      return false;
+    }
+  }
+
+  /// Get device ID
+  Future<String> getDeviceId() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString(_deviceIdKey) ?? '';
+    } catch (e) {
+      print('Error getting device ID: $e');
+      return '';
+    }
   }
 }

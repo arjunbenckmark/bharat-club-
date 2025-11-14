@@ -149,8 +149,8 @@ class ProfileScreen extends GetView<ProfileController> {
                   SizedBox(height: 16.h),
                   profileInformation(),
                   SizedBox(height: 24.h),
-
-                  // Change Password Button
+                  deviceInformation(), // ADD THIS LINE
+                  SizedBox(height: 24.h),
                   Container(
                     width: double.infinity,
                     height: 50.h,
@@ -285,6 +285,11 @@ class ProfileScreen extends GetView<ProfileController> {
                   controller.membershipType.value,
                 ),
                 _buildInfoRow(
+                  Icons.badge_outlined,
+                  "ID",
+                  controller.membershipId.value,
+                ),
+                _buildInfoRow(
                   Icons.calendar_today_outlined,
                   "End Date",
                   controller.membershipEndDate.value.isEmpty
@@ -326,7 +331,7 @@ class ProfileScreen extends GetView<ProfileController> {
               children: [
                 Expanded(
                   child: Text(
-                    "Basic Details",
+                    "Member Details",
                     style: getTextRegular(size: 20.sp, colors: Colors.black87),
                   ),
                 ),
@@ -647,6 +652,57 @@ class ProfileScreen extends GetView<ProfileController> {
                   isLast: true,
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget deviceInformation() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 10,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.all(16.w),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.smartphone_outlined,
+                  color: AppColors.cAppColors,
+                  size: 24.sp,
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Text(
+                    "Device Information",
+                    style: getTextRegular(size: 20.sp, colors: Colors.black87),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Divider(height: 1, thickness: 1, color: Colors.grey[100]),
+          Padding(
+            padding: EdgeInsets.all(16.w),
+            child: _buildInfoRow(
+            Icons.adb,
+              "Device ID",
+              controller.deviceId.value.isEmpty
+                  ? "Not Available"
+                  : controller.deviceId.value,
+              isLast: true,
             ),
           ),
         ],

@@ -13,7 +13,6 @@ import 'package:organization/common/widgets/menu_drawer.dart';
 import 'package:organization/common/widgets/section_header.dart';
 import 'package:organization/common/widgets/shimmer_box.dart';
 import 'package:organization/common/widgets/sponsor_item.dart';
-import 'package:organization/data/mode/event_qr_scan/qr_details_request.dart';
 import 'package:organization/screens/home/view/home_controller.dart';
 import '../../../alert/app_alert.dart';
 
@@ -50,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomAppBar(
-        title: 'Home',
+        title: 'Bharat Club',
         showMenu: true,
         showBack: false,
       ),
@@ -76,29 +75,44 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildContent() {
     return Column(
       children: [
-        Obx(
-          () => ProfileCard(
-            welcomeText: 'Welcome back',
-            userName: controller.userName.value.isNotEmpty
-                ? controller.userName.value
-                : 'Guest User',
-            membershipType: controller.membershipType.value.isNotEmpty
-                ? controller.membershipType.value
-                : 'Member',
-            profileImageUrl: controller.photo.value.isNotEmpty
-                ? controller.photo.value
-                : 'https://picsum.photos/200',
+        Padding(
+          padding: EdgeInsets.only(top: 8.h, bottom: 2.h),
+          child: Obx(
+            () =>
+            ProfileCard(
+              welcomeText: 'Welcome back',
+              userName: controller.userName.value.isNotEmpty
+                  ? controller.userName.value
+                  : 'Guest User',
+              spouseName: controller.spouseName.value.isNotEmpty
+                  ? controller.spouseName.value
+                  : '--',
+
+              membershipId: controller.membershipId.value.isNotEmpty
+                  ? controller.membershipId.value
+                  : 'MemberId',
+              membershipType: controller.membershipType.value.isNotEmpty
+                  ? controller.membershipType.value
+                  : 'Member',
+              profileImageUrl: controller.photo.value.isNotEmpty
+                  ? controller.photo.value
+                  : 'https://picsum.photos/200',
+              membershipEndDate: controller.membershipEndDate.value.isNotEmpty
+                  ? controller.membershipEndDate.value
+                  : 'N/A', // Or format the date as needed
+            ),
           ),
         ),
-        SizedBox(height: 8.h),
+
         _buildEventsSection(),
-        SizedBox(height: 4.h),
-        _buildGallerySection(),
-        Transform.translate(
-          offset: Offset(0, -30.h),
-          child: _buildSponsorsCarousel(),
-        ),
         SizedBox(height: 12.h),
+
+        // Gallery Section with proper spacing
+        _buildGallerySection(),
+
+        // Sponsors Section with proper spacing
+        _buildSponsorsCarousel(),
+        SizedBox(height: 24.h),
       ],
     );
   }
@@ -106,11 +120,16 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildShimmerLoading() {
     return Column(
       children: [
-        const ProfileCardShimmer(),
+        Padding(
+          padding: EdgeInsets.only(top: 12.h, bottom: 20.h),
+          child: const ProfileCardShimmer(),
+        ),
         SectionShimmer(itemWidth: 280.w, itemHeight: 220.h, itemCount: 3),
+        SizedBox(height: 24.h),
         SectionShimmer(itemWidth: 160.w, itemHeight: 200.h, itemCount: 5),
+        SizedBox(height: 32.h),
         const SponsorShimmer(),
-        SizedBox(height: 12.h),
+        SizedBox(height: 24.h),
       ],
     );
   }
@@ -132,13 +151,19 @@ class _HomeScreenState extends State<HomeScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionHeader(
-            title: 'Events',
-            onViewAllPressed: () {
-              Get.toNamed(AppRoutes.events);
-            },
+          // Section Header with consistent padding
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: SectionHeader(
+              title: 'Events',
+              onViewAllPressed: () {
+                Get.toNamed(AppRoutes.events);
+              },
+            ),
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 12.h),
+
+          // Events List
           SizedBox(
             height: 220.h,
             child: ListView.builder(
@@ -154,15 +179,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   imageUrl = event.eventAttachments!.first.fileUrl ?? imageUrl;
                 }
 
-                return EventCard(
-                  title: event.title ?? 'Event',
-                  description: event.description ?? '',
-                  imageUrl: imageUrl,
-                  date: event.startDate ?? '',
-                  index: index,
-                  onTap: () {
-                    _handleEventTap(event);
-                  },
+                return Padding(
+                  padding: EdgeInsets.only(right: 12.w),
+                  child: EventCard(
+                    title: event.title ?? 'Event',
+                    description: event.description ?? '',
+                    imageUrl: imageUrl,
+                    date: event.startDate ?? '',
+                    index: index,
+                    onTap: () {
+                      _handleEventTap(event);
+                    },
+                  ),
                 );
               },
             ),
@@ -193,15 +221,21 @@ class _HomeScreenState extends State<HomeScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionHeader(
-            title: 'Gallery',
-            onViewAllPressed: () {
-              Get.toNamed(AppRoutes.gallery);
-            },
+          // Section Header with consistent padding
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: SectionHeader(
+              title: 'Gallery',
+              onViewAllPressed: () {
+                Get.toNamed(AppRoutes.gallery);
+              },
+            ),
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 12.h),
+
+          // Gallery List
           SizedBox(
-            height: 200.h,
+            height: 180.h,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -209,12 +243,16 @@ class _HomeScreenState extends State<HomeScreen> {
               itemCount: galleries.length,
               itemBuilder: (context, index) {
                 final gallery = galleries[index];
-                return GalleryItem(
-                  title: gallery.fileName ?? 'Gallery',
-                  imageUrl: gallery.fileUrl ?? 'https://picsum.photos/300/200',
-                  index: index,
-                  onTap: () =>
-                      Get.toNamed(AppRoutes.gallery, arguments: gallery),
+                return Padding(
+                  padding: EdgeInsets.only(right: 12.w),
+                  child: GalleryItem(
+                    title: gallery.fileName ?? 'Gallery',
+                    imageUrl:
+                        gallery.fileUrl ?? 'https://picsum.photos/300/200',
+                    index: index,
+                    onTap: () =>
+                        Get.toNamed(AppRoutes.gallery, arguments: gallery),
+                  ),
                 );
               },
             ),
@@ -237,18 +275,23 @@ class _HomeScreenState extends State<HomeScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionHeader(title: 'Our Sponsors', showViewAll: false),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: SectionHeader(title: 'Our Sponsors', showViewAll: false),
+          ),
+          SizedBox(height: 12.h),
           CarouselSlider(
             carouselController: _carouselController,
             options: CarouselOptions(
               height: 100.h,
-              viewportFraction: 0.99,
+              viewportFraction: 0.95,
               autoPlay: true,
               autoPlayInterval: const Duration(seconds: 4),
               autoPlayAnimationDuration: const Duration(milliseconds: 800),
               autoPlayCurve: Curves.fastOutSlowIn,
               enlargeCenterPage: true,
-              enlargeFactor: 0.2,
+              enlargeFactor: 0.15,
+              padEnds: true,
               onPageChanged: (index, reason) {
                 controller.currentSponsorIndex.value = index;
               },
@@ -268,7 +311,8 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             }).toList(),
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 15.h),
+          // Carousel Indicators
           Obx(
             () => CarouselIndicators(
               itemCount: sponsors.length,

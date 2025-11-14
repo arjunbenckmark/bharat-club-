@@ -46,6 +46,7 @@ class EventCard extends StatelessWidget {
             children: [
               Stack(
                 children: [
+                  // Event image
                   ClipRRect(
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(16.r),
@@ -55,6 +56,19 @@ class EventCard extends StatelessWidget {
                       height: 140.h,
                       width: double.infinity,
                       fit: BoxFit.cover,
+                    ),
+                  ),
+                  Positioned.fill(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(16.r),
+                      ),
+                      child: Container(
+                        height: 140.h,
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.25),
+                        ),
+                      ),
                     ),
                   ),
                   Positioned(
@@ -81,7 +95,7 @@ class EventCard extends StatelessWidget {
                 ],
               ),
               Padding(
-                padding: EdgeInsets.all(12.w), // Reduced from 16.w
+                padding: EdgeInsets.all(12.w), 
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,

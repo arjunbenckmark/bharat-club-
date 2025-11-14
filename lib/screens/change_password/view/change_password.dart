@@ -266,7 +266,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                       Get.back();
                     },
                     child: Text(
-                      'Back to Profile',
+                      'Back',
                       style: getTextMedium(
                         colors: AppColors.primaryGreen,
                         size: 14.sp,

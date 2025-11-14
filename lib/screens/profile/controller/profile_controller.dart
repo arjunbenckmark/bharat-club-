@@ -57,6 +57,7 @@ class ProfileController extends GetxController {
   RxBool membershipStatus = false.obs;
   RxString membershipEndDate = "".obs;
   RxString membershipType = "".obs;
+  RxString membershipId = "".obs;
   RxString userName = "".obs;
   RxString emailId = "".obs;
   RxString phoneNumber = "".obs;
@@ -75,6 +76,7 @@ class ProfileController extends GetxController {
   RxString companyLocation = "".obs;
   RxString companyWebSite = "".obs;
   RxString companyLinkedin = "".obs;
+  RxString deviceId = ''.obs;
 
   RxString photo = "".obs;
 
@@ -112,6 +114,16 @@ class ProfileController extends GetxController {
   RxString seConfirmPasswordValidator = (sConfirmPasswordError.tr).obs;
   RxString sePhoneNumberValidator = (sPhoneNumberError.tr).obs;
   RxString seOccupationValidator = (sOccupationError.tr).obs;
+  Future<void> loadDeviceId() async {
+    try {
+      final prefs = SharedPrefs();
+      deviceId.value = await prefs.getDeviceId();
+      debugPrint('Device ID loaded in Profile: ${deviceId.value}');
+    } catch (e) {
+      debugPrint('Error loading device ID: $e');
+      deviceId.value = 'N/A';
+    }
+  }
 
   isEditProfileCheck() {
     // Mark that user has attempted to submit
@@ -204,7 +216,6 @@ class ProfileController extends GetxController {
     designationValidator.value = false;
   }
 
-  // NEW: Method to reset form state when opening edit screens
   resetFormState() {
     hasAttemptedSubmit.value = false;
     setValidator();
@@ -243,6 +254,8 @@ class ProfileController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+      loadDeviceId(); // Add this line
+
   }
 
   void updateValue() {
@@ -278,6 +291,10 @@ class ProfileController extends GetxController {
               membershipStatus.value = true;
             }
           }
+
+          // FIX: Get the actual membership_id from response (e.g., "KBKL0116")
+          membershipId.value = (mProfileResponse.data?.membershipId ?? "");
+
           MembershipTypeData? matchingMembership = membershipList
               .firstWhereOrNull(
                 (membership) =>
@@ -370,7 +387,6 @@ class ProfileController extends GetxController {
 
   ///personOfContact
   personOfContactDetails() {
-    // Reset form state when opening the form
     resetFormState();
 
     mUserNameController.value.text = pocFirstName.value;
