@@ -15,8 +15,10 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
     with SingleTickerProviderStateMixin {
-  final ForgotPasswordScreenController controller = Get.put(ForgotPasswordScreenController());
-  
+  final ForgotPasswordScreenController controller = Get.put(
+    ForgotPasswordScreenController(),
+  );
+
   final _formKey = GlobalKey<FormState>();
 
   late AnimationController _masterController;
@@ -91,7 +93,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: AnimatedBackgroundWidget(
-        primaryColor: AppColors.primaryGreen,
+        primaryColor: AppColors.secondaryGreen,
         secondaryColor: AppColors.tertiaryGreen,
         particleColor: AppColors.tertiaryGreen,
         child: SafeArea(
@@ -102,7 +104,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
                 return SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
                     child: IntrinsicHeight(
                       child: Padding(
                         padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -164,18 +168,21 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
                         ),
                       ],
                     ),
-                    child: Image.asset(
-                      'assets/images/logo.png',
-                      height: 80.h,
-                      fit: BoxFit.contain,
-                      filterQuality: FilterQuality.high,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Icon(
-                          Icons.business,
-                          size: 80.h,
-                          color: AppColors.primaryGreen,
-                        );
-                      },
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12.r),
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        height: 80.h,
+                        fit: BoxFit.contain,
+                        filterQuality: FilterQuality.high,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(
+                            Icons.business,
+                            size: 80.h,
+                            color: AppColors.secondaryGreen,
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
@@ -261,7 +268,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
                     child: Text(
                       'Registered Account Login',
                       style: getTextMedium(
-                        colors: AppColors.primaryGreen,
+                        colors: AppColors.secondaryGreen,
                         size: 14.sp,
                       ),
                     ),
@@ -276,75 +283,75 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
   }
 
   Widget _buildTextField() {
-    return Obx(() => Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: TextFormField(
-        controller: controller.mEmailController,
-        style: getTextMedium(
-          colors: AppColors.textPrimary,
-          size: 16.sp,
+    return Obx(
+      () => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16.r),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.shadow.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            ),
+          ],
         ),
-        cursorColor: AppColors.primaryGreen,
-        onChanged: (value) {
-          if (controller.emailValidator.value) {
-            controller.emailValidator.value = false;
-          }
-        },
-        decoration: InputDecoration(
-          hintText: 'Email ID',
-          hintStyle: getTextRegular(
-            colors: AppColors.textSecondary,
-            size: 16.sp,
-          ),
-          prefixIcon: Container(
-            margin: EdgeInsets.only(left: 16.w, right: 12.w),
-            child: Icon(Icons.email_outlined, color: AppColors.primaryGreen, size: 22.r),
-          ),
-          filled: true,
-          fillColor: AppColors.cardBackground,
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 20.w,
-            vertical: 18.h,
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(color: AppColors.primaryGreen, width: 2.5),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(color: AppColors.error, width: 1.5),
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16.r),
-            borderSide: BorderSide(color: AppColors.error, width: 2.5),
-          ),
-          errorText: controller.emailValidator.value
-              ? controller.seEmailValidator.value
-              : null,
-          errorStyle: getTextMedium(
-            colors: AppColors.error,
-            size: 12.sp,
+        child: TextFormField(
+          controller: controller.mEmailController,
+          style: getTextMedium(colors: AppColors.textPrimary, size: 16.sp),
+          cursorColor: AppColors.secondaryGreen,
+          onChanged: (value) {
+            if (controller.emailValidator.value) {
+              controller.emailValidator.value = false;
+            }
+          },
+          decoration: InputDecoration(
+            hintText: 'Email ID',
+            hintStyle: getTextRegular(
+              colors: AppColors.textSecondary,
+              size: 16.sp,
+            ),
+            prefixIcon: Container(
+              margin: EdgeInsets.only(left: 16.w, right: 12.w),
+              child: Icon(
+                Icons.email_outlined,
+                color: AppColors.secondaryGreen,
+                size: 22.r,
+              ),
+            ),
+            filled: true,
+            fillColor: AppColors.cardBackground,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 20.w,
+              vertical: 18.h,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.r),
+              borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.r),
+              borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.r),
+              borderSide: BorderSide(color: AppColors.secondaryGreen, width: 2.5),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.r),
+              borderSide: BorderSide(color: AppColors.error, width: 1.5),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16.r),
+              borderSide: BorderSide(color: AppColors.error, width: 2.5),
+            ),
+            errorText: controller.emailValidator.value
+                ? controller.seEmailValidator.value
+                : null,
+            errorStyle: getTextMedium(colors: AppColors.error, size: 12.sp),
           ),
         ),
       ),
-    ));
+    );
   }
 
   Widget _buildSubmitButton() {
@@ -355,12 +362,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.primaryGreen, AppColors.secondaryGreen],
+          colors: [AppColors.secondaryGreen, AppColors.secondaryGreen],
         ),
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryGreen.withOpacity(0.4),
+            color: AppColors.secondaryGreen.withOpacity(0.4),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -377,10 +384,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
               children: [
                 Text(
                   'Submit',
-                  style: getTextSemiBold(
-                    colors: Colors.white,
-                    size: 18.sp,
-                  ),
+                  style: getTextSemiBold(colors: Colors.white, size: 18.sp),
                 ),
                 SizedBox(width: 8.w),
                 Icon(

@@ -5,6 +5,8 @@ class QrDetailsResponse {
   int? statusCode;
   String? statusMessage;
   QrDetailsResponseData? data;
+  String? eventName;
+
   int? responseTime;
 
   QrDetailsResponse({
@@ -13,6 +15,7 @@ class QrDetailsResponse {
     this.statusMessage,
     this.data,
     this.responseTime,
+    this.eventName,
   });
 
   factory QrDetailsResponse.fromJson(dynamic json) {
@@ -22,6 +25,8 @@ class QrDetailsResponse {
       error: json['error'] as bool?,
       statusCode: json['statusCode'] as int?,
       statusMessage: json['statusMessage'] as String?,
+      eventName: json['event_name'] as String?,
+
       data: json['data'] != null
           ? QrDetailsResponseData.fromJson(json['data'])
           : null,
@@ -36,6 +41,7 @@ class QrDetailsResponse {
       'statusMessage': statusMessage,
       'data': data?.toJson(),
       'responseTime': responseTime,
+      'event_name': eventName,
     };
   }
 }
@@ -72,7 +78,7 @@ class QrDetailsResponseData {
         print('📦 Response is String, decoding: $responseData');
         try {
           final decoded = jsonDecode(responseData);
-          
+
           if (decoded is Map<String, dynamic>) {
             responseObject = QrDetailsResponseDetails.fromJson(decoded);
             print('✅ Decoded to Map with status: ${responseObject.status}');
@@ -111,11 +117,8 @@ class QrDetailsResponseData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> map = {
-      'error': error,
-      'message': message,
-    };
-    
+    final Map<String, dynamic> map = {'error': error, 'message': message};
+
     if (response != null) {
       map['response'] = response!.toJson();
     } else if (responseBool != null) {
@@ -160,6 +163,7 @@ class QrDetailsResponseDetails {
   int? guestChildStatus;
   int? status;
   int? eventID;
+  String? eventName;
 
   QrDetailsResponseDetails({
     this.participantName,
@@ -173,6 +177,8 @@ class QrDetailsResponseDetails {
     this.memberChildStatus,
     this.guestChildStatus,
     this.status,
+    this.eventName, // 🔥 NEW FIELD
+
     this.eventID,
   });
 
@@ -192,6 +198,7 @@ class QrDetailsResponseDetails {
       guestChildStatus: _toInt(json['guest_child_status']),
       status: _toInt(json['status']),
       eventID: _toInt(json['event_id']),
+      eventName: json['event_name'],
     );
   }
 
@@ -208,6 +215,8 @@ class QrDetailsResponseDetails {
       'member_child_status': memberChildStatus,
       'guest_child_status': guestChildStatus,
       'status': status,
+      'event_name': eventName,
+
       'event_id': eventID,
     };
   }

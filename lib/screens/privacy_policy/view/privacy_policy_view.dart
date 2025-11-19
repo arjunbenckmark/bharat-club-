@@ -1,4 +1,3 @@
-// Privacy Policy Page
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -13,7 +12,6 @@ class PrivacyPolicyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(PrivacyPolicyController());
-
     return Scaffold(
       backgroundColor: Colors.grey.shade50,
       appBar: CustomAppBar(title: "Privacy Policy"),
@@ -23,8 +21,6 @@ class PrivacyPolicyPage extends StatelessWidget {
             child: Column(
               children: [
                 SizedBox(height: 24.h),
-
-                // Main Card
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: Container(
@@ -41,7 +37,6 @@ class PrivacyPolicyPage extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        // Header Section
                         Container(
                           padding: EdgeInsets.all(24.w),
                           decoration: BoxDecoration(
@@ -90,7 +85,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                               ),
                               SizedBox(height: 8.h),
                               Text(
-                                'We value and protect your personal information',
+                                'Your privacy is important to us, and we handle your data with care and responsibility.',
                                 style: getTextRegular(
                                   colors: Colors.grey.shade600,
                                   size: 14.sp,
@@ -106,7 +101,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                         Padding(
                           padding: EdgeInsets.all(24.w),
                           child: Text(
-                            'We are committed to protecting your privacy and ensuring the security of your personal information. Our comprehensive privacy policy outlines how we collect, use, store, and safeguard your data with the highest standards of security.',
+                            "We use Your Personal data to provide and improve the Service. The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy",
                             style: getTextRegular(
                               colors: Colors.grey.shade700,
                               size: 15.sp,
@@ -119,10 +114,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 SizedBox(height: 24.h),
-
-                // Feature Cards
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20.w),
                   child: Column(
@@ -131,7 +123,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                         icon: Icons.security_rounded,
                         title: 'Data Protection',
                         description:
-                            'Your personal information is encrypted and stored securely with industry-standard protocols.',
+                            'The Company will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance…',
                         gradient: [Colors.blue.shade400, Colors.blue.shade600],
                       ),
                       SizedBox(height: 16.h),
@@ -139,7 +131,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                         icon: Icons.lock_outline_rounded,
                         title: 'Privacy Control',
                         description:
-                            'You have complete control over your data and privacy settings at all times.',
+                            'You may update, amend, or delete Your information at any time by signing in to Your Account…',
                         gradient: [
                           Colors.purple.shade400,
                           Colors.purple.shade600,
@@ -147,26 +139,16 @@ class PrivacyPolicyPage extends StatelessWidget {
                       ),
                       SizedBox(height: 16.h),
                       _buildFeatureCard(
-                        icon: Icons.verified_user_rounded,
-                        title: 'Secure Transactions',
+                        icon: Icons.child_care_rounded,
+                        title: "Children's Privacy",
                         description:
-                            'All transactions are processed through encrypted secure channels.',
-                        gradient: [
-                          Colors.green.shade400,
-                          Colors.green.shade600,
-                        ],
-                      ),
-                      SizedBox(height: 16.h),
-                      _buildFeatureCard(
-                        icon: Icons.no_accounts_rounded,
-                        title: 'No Data Sharing',
-                        description:
-                            'We never share your personal data with third parties without consent.',
+                            'Our services are not intended for users under 13. We do not knowingly collect data from children…',
                         gradient: [
                           Colors.orange.shade400,
                           Colors.orange.shade600,
                         ],
                       ),
+                      SizedBox(height: 16.h),
                     ],
                   ),
                 ),

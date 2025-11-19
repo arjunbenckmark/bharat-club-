@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:organization/app_theme/theme/app_theme.dart';
-import 'package:organization/common/constant/image_constants.dart';
 import 'package:organization/common/widgets/appbar.dart';
+import 'package:organization/common/widgets/profile_banner.dart';
 import 'package:organization/common/widgets/text_input.dart';
 import 'package:organization/lang/translation_service_key.dart';
 import 'package:organization/utils/app_text.dart';
@@ -215,7 +215,7 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
           ),
           child: Column(
             children: [
-              const CustomAppBar(title: 'Person Of Contact'),
+              const CustomAppBar(title: 'Edit Family Information'),
               SizedBox(height: 20.h),
               _buildProfileHeader(),
               SizedBox(height: 20.h),
@@ -243,66 +243,19 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
     );
   }
 
-  Widget _buildProfileHeader() {
+Widget _buildProfileHeader() {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 15.w),
-      padding: EdgeInsets.all(20.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(12.w),
-            decoration: BoxDecoration(
-              color: AppColors.cAppColors.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12.r),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Image.asset(
-                ImageAssetsConstants.goParkingLogoJpg,
-                height: 50.h,
-                fit: BoxFit.fitHeight,
-              ),
-            ),
-          ),
-          SizedBox(width: 15.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Family Details',
-                  style: getTextSemiBold(
-                    size: 18.sp,
-                    colors: Colors.grey.shade800,
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  'Update contact person and children details',
-                  style: getTextRegular(
-                    size: 13.sp,
-                    colors: Colors.grey.shade600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      margin: EdgeInsets.symmetric(horizontal: 100.w),
+      child: CompactBannerCard(
+        bannerUrl: '',
+        height: 90,
+        borderRadius: 16,
+        imagePadding: 4,
+        imageHeightRatio: 1.7,
+        showDecorationCircles: true, // Circles will stay inside border
       ),
     );
   }
-
   Widget _formContent() {
     return Obx(() {
       return Container(
@@ -321,7 +274,7 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionTitle('Spouse Information'),
+            _buildSectionTitle('Spouse Details'),
             SizedBox(height: 16.h),
 
             /// Name
@@ -374,7 +327,7 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
             ),
 
             SizedBox(height: 30.h),
-            _buildSectionTitle('Children Information'),
+            _buildSectionTitle('Children Details'),
             SizedBox(height: 16.h),
 
             _buildInputField(
@@ -453,23 +406,20 @@ class _EditPersonOfContactScreenState extends State<EditPersonOfContactScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          decoration: BoxDecoration(
-            color: Colors.grey.shade50,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.grey.shade200, width: 1),
-          ),
-          child: TextInputWidget(
-            placeHolder: label,
-            controller: controller,
-            errorText: null,
-            textInputType: keyboardType,
-            hintText: hint,
-            showFloatingLabel: true,
-            prefixIcon: icon,
-            onFilteringTextInputFormatter: inputFormatters,
-            maxCharLength: maxLength,
-          ),
+        // NO WRAPPER CONTAINER - Let TextInputWidget handle its own styling
+        TextInputWidget(
+          placeHolder: label,
+          controller: controller,
+          errorText: null, // Handle error outside
+          textInputType: keyboardType,
+          hintText: hint,
+          showFloatingLabel: true,
+          prefixIcon: icon,
+          onFilteringTextInputFormatter: inputFormatters,
+          maxCharLength: maxLength,
+          borderColor: errorText != null
+              ? AppColors.error.withValues(alpha: 0.5)
+              : null, // Show red border on error
         ),
         if (errorText != null) ...[
           SizedBox(height: 6.h),

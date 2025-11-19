@@ -60,6 +60,8 @@ class QrScanSuccessScreen extends GetView<QrScanSuccessController> {
               style: getTextBold(colors: Colors.black87, size: 18.sp),
             ),
             SizedBox(height: 10.h),
+
+            // _buildDetailRow("Event Name", controller.eventName.value),
             _buildDetailRow("Primary Name", controller.participantName.value),
             _buildDetailRow("Membership ID", controller.memberShipID.value),
 
@@ -90,9 +92,7 @@ class QrScanSuccessScreen extends GetView<QrScanSuccessController> {
               "Number of Children (Age 6 and below)",
               controller.memberNoOfChildFree.value.toString(),
             ),
-
             Divider(height: 20.h, color: Colors.grey),
-
             Text(
               "Guest Details",
               style: getTextBold(colors: Colors.black87, size: 18.sp),

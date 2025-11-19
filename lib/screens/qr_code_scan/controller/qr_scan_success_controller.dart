@@ -20,6 +20,7 @@ class QrScanSuccessController extends GetxController {
   RxString participantName = ''.obs;
   RxInt memberNoOfAdults = 0.obs;
   RxInt memberNoOfChild = 0.obs;
+  RxString eventName = ''.obs;
   RxInt memberNoOfChildFree = 0.obs;
   RxInt guestNoOfAdults = 0.obs;
   RxInt guestNoOfChild = 0.obs;
@@ -75,9 +76,11 @@ class QrScanSuccessController extends GetxController {
     guestNoOfChildFree.value = mqQrDetailResponse.guestNoOfChildFree ?? 0;
     status.value = mqQrDetailResponse.status ?? 0;
     memberShipID.value = mqQrDetailResponse.membershipID ?? '';
-    eventID.value = mqQrDetailResponse.eventID!.toString();
+    eventID.value = mqQrDetailResponse.eventID?.toString() ?? '';
+    eventName.value = mqQrDetailResponse.eventName ?? '';
     print('mqQrDetailResponse.eventID init ${mqQrDetailResponse.eventID}');
     print('memberShipID.value init  ${memberShipID.value}');
+    print('eventName init ${eventName.value}');
     memberChildStatus.value = mqQrDetailResponse.memberChildStatus ?? 0;
     guestChildStatus.value = mqQrDetailResponse.guestChildStatus ?? 0;
   }
@@ -87,9 +90,7 @@ class QrScanSuccessController extends GetxController {
       int.parse(adultAttendedController.text.trim());
       int.parse(childAttendedController.text.trim());
       int.parse(guestAttendedController.text.trim());
-      int.parse(
-        guestChildAttendedController.text.trim(),
-      );
+      int.parse(guestChildAttendedController.text.trim());
 
       addentanceSubmitApi();
     } catch (e) {

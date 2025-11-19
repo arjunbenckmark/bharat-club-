@@ -75,11 +75,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildContent() {
     return Column(
       children: [
+        // Profile Card Section
         Padding(
-          padding: EdgeInsets.only(top: 8.h, bottom: 2.h),
+          padding: EdgeInsets.only(top: 16.h, bottom: 8.h),
           child: Obx(
-            () =>
-            ProfileCard(
+            () => ProfileCard(
               welcomeText: 'Welcome back',
               userName: controller.userName.value.isNotEmpty
                   ? controller.userName.value
@@ -87,7 +87,6 @@ class _HomeScreenState extends State<HomeScreen> {
               spouseName: controller.spouseName.value.isNotEmpty
                   ? controller.spouseName.value
                   : '--',
-
               membershipId: controller.membershipId.value.isNotEmpty
                   ? controller.membershipId.value
                   : 'MemberId',
@@ -99,18 +98,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   : 'https://picsum.photos/200',
               membershipEndDate: controller.membershipEndDate.value.isNotEmpty
                   ? controller.membershipEndDate.value
-                  : 'N/A', // Or format the date as needed
+                  : 'N/A',
             ),
           ),
         ),
 
+        // Events Section
         _buildEventsSection(),
-        SizedBox(height: 12.h),
-
-        // Gallery Section with proper spacing
+        SizedBox(height: 12.h), // Reduced from 16.h
+        // Gallery Section
         _buildGallerySection(),
-
-        // Sponsors Section with proper spacing
+        SizedBox(height: 12.h), // Reduced from 16.h
+        // Sponsors Section
         _buildSponsorsCarousel(),
         SizedBox(height: 24.h),
       ],
@@ -121,13 +120,13 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.only(top: 12.h, bottom: 20.h),
+          padding: EdgeInsets.only(top: 16.h, bottom: 16.h),
           child: const ProfileCardShimmer(),
         ),
         SectionShimmer(itemWidth: 280.w, itemHeight: 220.h, itemCount: 3),
-        SizedBox(height: 24.h),
+        SizedBox(height: 16.h),
         SectionShimmer(itemWidth: 160.w, itemHeight: 200.h, itemCount: 5),
-        SizedBox(height: 32.h),
+        SizedBox(height: 16.h),
         const SponsorShimmer(),
         SizedBox(height: 24.h),
       ],
@@ -142,8 +141,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return Obx(() {
       final events = controller.mDashboardEventList;
 
-      print('Events count: ${events.length}');
-
       if (events.isEmpty) {
         return const SizedBox.shrink();
       }
@@ -151,21 +148,17 @@ class _HomeScreenState extends State<HomeScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section Header with consistent padding
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: SectionHeader(
-              title: 'Events',
-              onViewAllPressed: () {
-                Get.toNamed(AppRoutes.events);
-              },
-            ),
+          // Section Header
+          SectionHeader(
+            title: 'Events',
+            onViewAllPressed: () {
+              Get.toNamed(AppRoutes.events);
+            },
           ),
-          SizedBox(height: 12.h),
-
+          SizedBox(height: 12.h), // Reduced from 16.h
           // Events List
           SizedBox(
-            height: 220.h,
+            height: 210.h, // Slightly reduced from 220.h for tighter look
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -212,8 +205,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return Obx(() {
       final galleries = controller.mDashboardGalleryList;
 
-      print('Galleries count: ${galleries.length}');
-
       if (galleries.isEmpty) {
         return const SizedBox.shrink();
       }
@@ -221,21 +212,17 @@ class _HomeScreenState extends State<HomeScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section Header with consistent padding
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: SectionHeader(
-              title: 'Gallery',
-              onViewAllPressed: () {
-                Get.toNamed(AppRoutes.gallery);
-              },
-            ),
+          // Section Header
+          SectionHeader(
+            title: 'Gallery',
+            onViewAllPressed: () {
+              Get.toNamed(AppRoutes.gallery);
+            },
           ),
-          SizedBox(height: 12.h),
-
+          SizedBox(height: 12.h), // Reduced from 16.h
           // Gallery List
           SizedBox(
-            height: 180.h,
+            height: 168.h, // Reduced from 170.h for a more compact appearance
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -266,8 +253,6 @@ class _HomeScreenState extends State<HomeScreen> {
     return Obx(() {
       final sponsors = controller.mDashboardBeloBannerList;
 
-      print('Sponsors count: ${sponsors.length}');
-
       if (sponsors.isEmpty) {
         return const SizedBox.shrink();
       }
@@ -275,11 +260,11 @@ class _HomeScreenState extends State<HomeScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: SectionHeader(title: 'Our Sponsors', showViewAll: false),
-          ),
-          SizedBox(height: 12.h),
+          // Section Header
+          SectionHeader(title: 'Our Sponsors', showViewAll: false),
+          SizedBox(height: 16.h),
+
+          // Carousel
           CarouselSlider(
             carouselController: _carouselController,
             options: CarouselOptions(
@@ -311,7 +296,7 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             }).toList(),
           ),
-          SizedBox(height: 15.h),
+          SizedBox(height: 12.h),
           // Carousel Indicators
           Obx(
             () => CarouselIndicators(

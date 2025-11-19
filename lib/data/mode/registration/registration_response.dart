@@ -1,10 +1,5 @@
 import 'original.dart';
 
-/// error : false
-/// statusCode : 200
-/// statusMessage : "OK"
-/// data : {"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2NsdWJzLmJlbmNobWFya2l0LmNvbS5teS9jbHViZWFwaS9hcGkvdjEvdXNlci9yZWdpc3RlciIsImlhdCI6MTcxNDAyOTczOCwiZXhwIjoxNzE0MDMzMzM4LCJuYmYiOjE3MTQwMjk3MzgsImp0aSI6IklaRk5OYXgybVRoaXZJU0MiLCJzdWIiOiIzIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.ryrkhAOdM1ZPZ9EwrPM6unESgOPdJWjEz0zP-fqw7LI","user":{"id":3,"name":"Partha ","mobile":"60176172386","email":"partha.paul007@gmail.com","organization":null,"user_type":"USER","login_type":"NORMAL_LOGIN","status":1,"first_name":null,"last_name":null,"poc_first_name":null,"poc_last_name":null,"poc_email":null,"poc_mobile":null,"company_name":null,"company_website":null,"designation":null,"location":null,"linkedin_url":null,"user_attachments":[{"id":38,"user_id":3,"file_name":null,"file_type":null,"file_url":"https://lh3.googleusercontent.com/a/ACg8ocIBKFmFRW_QmHemhgZIREXw7esuyKmuTsAUiRcDMUZMaVvq_ZIdFQ=s96-c"}]},"token_type":"bearer","expires_in":3600}
-/// responseTime : 1714029738
 
 class RegistrationResponse {
   RegistrationResponse({
@@ -44,10 +39,6 @@ class RegistrationResponse {
   }
 }
 
-/// token : "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2NsdWJzLmJlbmNobWFya2l0LmNvbS5teS9jbHViZWFwaS9hcGkvdjEvdXNlci9yZWdpc3RlciIsImlhdCI6MTcxNDAyOTczOCwiZXhwIjoxNzE0MDMzMzM4LCJuYmYiOjE3MTQwMjk3MzgsImp0aSI6IklaRk5OYXgybVRoaXZJU0MiLCJzdWIiOiIzIiwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.ryrkhAOdM1ZPZ9EwrPM6unESgOPdJWjEz0zP-fqw7LI"
-/// user : {"id":3,"name":"Partha ","mobile":"60176172386","email":"partha.paul007@gmail.com","organization":null,"user_type":"USER","login_type":"NORMAL_LOGIN","status":1,"first_name":null,"last_name":null,"poc_first_name":null,"poc_last_name":null,"poc_email":null,"poc_mobile":null,"company_name":null,"company_website":null,"designation":null,"location":null,"linkedin_url":null,"user_attachments":[{"id":38,"user_id":3,"file_name":null,"file_type":null,"file_url":"https://lh3.googleusercontent.com/a/ACg8ocIBKFmFRW_QmHemhgZIREXw7esuyKmuTsAUiRcDMUZMaVvq_ZIdFQ=s96-c"}]}
-/// token_type : "bearer"
-/// expires_in : 3600
 
 class RegistrationData {
   RegistrationData({this.token, this.user, this.tokenType, this.expiresIn});
@@ -78,27 +69,6 @@ class RegistrationData {
     return map;
   }
 }
-
-/// id : 3
-/// name : "Partha "
-/// mobile : "60176172386"
-/// email : "partha.paul007@gmail.com"
-/// organization : null
-/// user_type : "USER"
-/// login_type : "NORMAL_LOGIN"
-/// status : 1
-/// first_name : null
-/// last_name : null
-/// poc_first_name : null
-/// poc_last_name : null
-/// poc_email : null
-/// poc_mobile : null
-/// company_name : null
-/// company_website : null
-/// designation : null
-/// location : null
-/// linkedin_url : null
-/// user_attachments : [{"id":38,"user_id":3,"file_name":null,"file_type":null,"file_url":"https://lh3.googleusercontent.com/a/ACg8ocIBKFmFRW_QmHemhgZIREXw7esuyKmuTsAUiRcDMUZMaVvq_ZIdFQ=s96-c"}]
 
 class RegistrationUser {
   RegistrationUser({

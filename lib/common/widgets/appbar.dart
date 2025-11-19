@@ -30,10 +30,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         automaticallyImplyLeading: false,
         backgroundColor: AppColors.secondaryGreen,
         elevation: 4,
-        title: Text(
-          title,
-          style: getTextSemiBold(size: 23.sp, colors: AppColors.white),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            title,
+            style: getTextSemiBold(size: 22.sp, colors: AppColors.white),
+            maxLines: 1,
+          ),
         ),
+
         centerTitle: true,
         leading: showBack
             ? IconButton(
@@ -41,7 +46,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 onPressed:
                     onBackPressed ??
                     onBack ??
-                    () => Navigator.pop(context), // Use onBackPressed first
+                    () => Navigator.pop(context), 
               )
             : showMenu
             ? Builder(

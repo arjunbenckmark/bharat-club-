@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:organization/common/constant/image_constants.dart';
 import 'package:organization/common/widgets/appbar.dart';
+import 'package:organization/common/widgets/profile_banner.dart';
 import 'package:organization/common/widgets/text_input.dart';
 import 'package:organization/utils/app_text.dart';
 import 'package:organization/utils/app_util.dart';
@@ -21,7 +21,6 @@ class EditProfileInformationScreen extends StatelessWidget {
   }
 
   void _initializeControllers() {
-    // Call profileInformationDetails to reset form state and populate controllers
     controller.profileInformationDetails();
   }
 
@@ -45,7 +44,7 @@ class EditProfileInformationScreen extends StatelessWidget {
         ),
         child: Column(
           children: [
-            const CustomAppBar(title: 'Edit Profile Information'),
+            const CustomAppBar(title: 'Edit Professional Information'),
             SizedBox(height: 20.h),
             _buildProfileHeader(),
             SizedBox(height: 20.h),
@@ -58,60 +57,14 @@ class EditProfileInformationScreen extends StatelessWidget {
 
   Widget _buildProfileHeader() {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 15.w),
-      padding: EdgeInsets.all(20.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(12.w),
-            decoration: BoxDecoration(
-              color: AppColors.cAppColors.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12.r),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Image.asset(
-                ImageAssetsConstants.goParkingLogoJpg,
-                height: 50.h,
-                fit: BoxFit.fitHeight,
-              ),
-            ),
-          ),
-          SizedBox(width: 15.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Company Profile',
-                  style: getTextSemiBold(
-                    size: 18.sp,
-                    colors: Colors.grey.shade800,
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  'Update your organization details',
-                  style: getTextRegular(
-                    size: 13.sp,
-                    colors: Colors.grey.shade600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      margin: EdgeInsets.symmetric(horizontal: 100.w),
+      child: CompactBannerCard(
+        bannerUrl: '',
+        height: 90,
+        borderRadius: 16,
+        imagePadding: 4,
+        imageHeightRatio: 1.7,
+        showDecorationCircles: true, // Circles will stay inside border
       ),
     );
   }
@@ -136,7 +89,7 @@ class EditProfileInformationScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSectionTitle('Basic Information'),
+              _buildSectionTitle('Professional Details'),
               SizedBox(height: 16.h),
 
               /// Company Name
@@ -144,7 +97,8 @@ class EditProfileInformationScreen extends StatelessWidget {
                 label: 'Company Name',
                 controller: controller.mUserNameController.value,
                 // Only show error if user has attempted to submit
-                errorText: controller.hasAttemptedSubmit.value &&
+                errorText:
+                    controller.hasAttemptedSubmit.value &&
                         controller.userNameValidator.isTrue
                     ? "Please enter the Company Name"
                     : null,
@@ -159,7 +113,8 @@ class EditProfileInformationScreen extends StatelessWidget {
                 label: 'Designation',
                 controller: controller.mDesignationController.value,
                 // Only show error if user has attempted to submit
-                errorText: controller.hasAttemptedSubmit.value &&
+                errorText:
+                    controller.hasAttemptedSubmit.value &&
                         controller.designationValidator.isTrue
                     ? "Please enter your designation"
                     : null,
@@ -174,7 +129,8 @@ class EditProfileInformationScreen extends StatelessWidget {
                 label: 'Location',
                 controller: controller.mEmailController.value,
                 // Only show error if user has attempted to submit
-                errorText: controller.hasAttemptedSubmit.value &&
+                errorText:
+                    controller.hasAttemptedSubmit.value &&
                         controller.emailValidator.isTrue
                     ? "Please enter the location"
                     : null,
@@ -192,7 +148,8 @@ class EditProfileInformationScreen extends StatelessWidget {
                 label: 'Company Website',
                 controller: controller.mPhoneNoController.value,
                 // Only show error if user has attempted to submit
-                errorText: controller.hasAttemptedSubmit.value &&
+                errorText:
+                    controller.hasAttemptedSubmit.value &&
                         controller.phoneNumberValidator.isTrue
                     ? "Please enter the Company Website"
                     : null,
@@ -287,33 +244,40 @@ class EditProfileInformationScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Using your TextInputWidget with proper contentPadding to prevent cutting
         Container(
           decoration: BoxDecoration(
             color: Colors.grey.shade50,
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.grey.shade200, width: 1),
           ),
           child: TextInputWidget(
             placeHolder: label,
             controller: controller,
-            errorText: null,
+            errorText: null, // We'll show error outside to keep border clean
             textInputType: keyboardType,
             hintText: hint,
-            showFloatingLabel: true,
+            showFloatingLabel: true, // Keep floating label
             prefixIcon: icon,
+            borderColor: errorText != null
+                ? Colors.red.withValues(alpha: 0.5)
+                : Colors.grey.shade300,
           ),
         ),
+
+        // Error Message Below
         if (errorText != null) ...[
           SizedBox(height: 6.h),
           Padding(
-            padding: EdgeInsets.only(left: 12.w),
+            padding: EdgeInsets.only(left: 4.w),
             child: Row(
               children: [
-                Icon(Icons.error_outline, size: 14.sp, color: AppColors.error),
+                Icon(Icons.error_outline, size: 14.sp, color: Colors.red),
                 SizedBox(width: 4.w),
-                Text(
-                  errorText,
-                  style: getTextMedium(size: 12.sp, colors: AppColors.error),
+                Expanded(
+                  child: Text(
+                    errorText,
+                    style: getTextMedium(size: 12.sp, colors: Colors.red),
+                  ),
                 ),
               ],
             ),

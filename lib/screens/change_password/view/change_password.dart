@@ -94,7 +94,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: AnimatedBackgroundWidget(
-        primaryColor: AppColors.primaryGreen,
+        primaryColor: AppColors.secondaryGreen,
         secondaryColor: AppColors.tertiaryGreen,
         particleColor: AppColors.tertiaryGreen,
         child: SafeArea(
@@ -169,18 +169,23 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                         ),
                       ],
                     ),
-                    child: Image.asset(
-                      'assets/images/logo.png',
-                      height: 80.h,
-                      fit: BoxFit.contain,
-                      filterQuality: FilterQuality.high,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Icon(
-                          Icons.business,
-                          size: 80.h,
-                          color: AppColors.primaryGreen,
-                        );
-                      },
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        12.r,
+                      ), // 🔥 Rounded image
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        height: 80.h,
+                        fit: BoxFit.contain,
+                        filterQuality: FilterQuality.high,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(
+                            Icons.business,
+                            size: 80.h,
+                            color: AppColors.secondaryGreen,
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
@@ -268,7 +273,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                     child: Text(
                       'Back',
                       style: getTextMedium(
-                        colors: AppColors.primaryGreen,
+                        colors: AppColors.secondaryGreen,
                         size: 14.sp,
                       ),
                     ),
@@ -299,7 +304,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
           controller: controller.mEmailController,
           obscureText: controller.hidePassword.value,
           style: getTextMedium(colors: AppColors.textPrimary, size: 16.sp),
-          cursorColor: AppColors.primaryGreen,
+          cursorColor: AppColors.secondaryGreen,
           onChanged: (value) {
             if (controller.emailValidator.value) {
               controller.emailValidator.value = false;
@@ -317,14 +322,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
               size: 14.sp,
             ),
             floatingLabelStyle: getTextMedium(
-              colors: AppColors.primaryGreen,
+              colors: AppColors.secondaryGreen,
               size: 14.sp,
             ),
             prefixIcon: Container(
               margin: EdgeInsets.only(left: 16.w, right: 12.w),
               child: Icon(
                 Icons.lock_outline,
-                color: AppColors.primaryGreen,
+                color: AppColors.secondaryGreen,
                 size: 22.r,
               ),
             ),
@@ -333,7 +338,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                 controller.hidePassword.value
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: AppColors.primaryGreen,
+                color: AppColors.secondaryGreen,
                 size: 22.r,
               ),
               onPressed: () {
@@ -356,7 +361,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
-              borderSide: BorderSide(color: AppColors.primaryGreen, width: 2.5),
+              borderSide: BorderSide(color: AppColors.secondaryGreen, width: 2.5),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
@@ -393,7 +398,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
           controller: controller.mPasswordController,
           obscureText: controller.hidePassword.value,
           style: getTextMedium(colors: AppColors.textPrimary, size: 16.sp),
-          cursorColor: AppColors.primaryGreen,
+          cursorColor: AppColors.secondaryGreen,
           onChanged: (value) {
             if (controller.passwordValidator.value) {
               controller.passwordValidator.value = false;
@@ -411,14 +416,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
               size: 14.sp,
             ),
             floatingLabelStyle: getTextMedium(
-              colors: AppColors.primaryGreen,
+              colors: AppColors.secondaryGreen,
               size: 14.sp,
             ),
             prefixIcon: Container(
               margin: EdgeInsets.only(left: 16.w, right: 12.w),
               child: Icon(
                 Icons.lock_outline,
-                color: AppColors.primaryGreen,
+                color: AppColors.secondaryGreen,
                 size: 22.r,
               ),
             ),
@@ -427,7 +432,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                 controller.hidePassword.value
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: AppColors.primaryGreen,
+                color: AppColors.secondaryGreen,
                 size: 22.r,
               ),
               onPressed: () {
@@ -450,7 +455,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
-              borderSide: BorderSide(color: AppColors.primaryGreen, width: 2.5),
+              borderSide: BorderSide(color: AppColors.secondaryGreen, width: 2.5),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16.r),
@@ -478,12 +483,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [AppColors.primaryGreen, AppColors.secondaryGreen],
+          colors: [AppColors.secondaryGreen, AppColors.secondaryGreen],
         ),
         borderRadius: BorderRadius.circular(16.r),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primaryGreen.withOpacity(0.4),
+            color: AppColors.secondaryGreen.withOpacity(0.4),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),

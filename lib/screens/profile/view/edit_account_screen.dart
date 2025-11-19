@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:organization/app_theme/theme/app_theme.dart';
-import 'package:organization/common/constant/image_constants.dart';
+import 'package:organization/common/widgets/profile_banner.dart';
 import 'package:organization/utils/app_text.dart';
 import 'package:organization/utils/app_util_constants.dart';
 import 'package:organization/common/widgets/appbar.dart';
@@ -237,7 +237,7 @@ class EditAccountScreen extends GetView<ProfileController> {
           ),
           child: Column(
             children: [
-              const CustomAppBar(title: 'Edit Profile'),
+              const CustomAppBar(title: 'Edit Member Information'),
               SizedBox(height: 20.h),
               _buildProfileHeader(),
               SizedBox(height: 20.h),
@@ -267,60 +267,14 @@ class EditAccountScreen extends GetView<ProfileController> {
 
   Widget _buildProfileHeader() {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 15.w),
-      padding: EdgeInsets.all(20.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(12.w),
-            decoration: BoxDecoration(
-              color: AppColors.cAppColors.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12.r),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Image.asset(
-                ImageAssetsConstants.goParkingLogoJpg,
-                height: 50.h,
-                fit: BoxFit.fitHeight,
-              ),
-            ),
-          ),
-          SizedBox(width: 15.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Account Settings',
-                  style: getTextSemiBold(
-                    size: 18.sp,
-                    colors: Colors.grey.shade800,
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                Text(
-                  'Update your personal details',
-                  style: getTextMedium(
-                    size: 13.sp,
-                    colors: Colors.grey.shade600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      margin: EdgeInsets.symmetric(horizontal: 100.w),
+      child: CompactBannerCard(
+        bannerUrl: '',
+        height: 90,
+        borderRadius: 16,
+        imagePadding: 4,
+        imageHeightRatio: 1.7,
+        showDecorationCircles: true, // Circles will stay inside border
       ),
     );
   }
@@ -343,7 +297,7 @@ class EditAccountScreen extends GetView<ProfileController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildSectionTitle('Personal Information'),
+            _buildSectionTitle('Member Detials'),
             SizedBox(height: 16.h),
 
             /// Username
@@ -386,7 +340,7 @@ class EditAccountScreen extends GetView<ProfileController> {
                   ? controller.sePhoneNumberValidator.value
                   : null,
               icon: Icons.phone_outlined,
-              hint: sPhoneNumberHint.tr,
+              hint: sPhoneNumberHint,
               keyboardType: TextInputType.phone,
               inputFormatters: [
                 FilteringTextInputFormatter.allow(
@@ -435,24 +389,20 @@ class EditAccountScreen extends GetView<ProfileController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          decoration: BoxDecoration(
-            color: isReadOnly ? Colors.grey.shade100 : Colors.grey.shade50,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.grey.shade200, width: 1),
-          ),
-          child: TextInputWidget(
-            placeHolder: label,
-            controller: controller,
-            errorText: null,
-            textInputType: keyboardType,
-            hintText: hint,
-            showFloatingLabel: true,
-            prefixIcon: icon,
-            isReadOnly: isReadOnly,
-            onFilteringTextInputFormatter: inputFormatters,
-            maxCharLength: maxLength,
-          ),
+        TextInputWidget(
+          placeHolder: label,
+          controller: controller,
+          errorText: null, // Handle error outside to keep border clean
+          textInputType: keyboardType,
+          hintText: hint,
+          showFloatingLabel: true,
+          prefixIcon: icon,
+          isReadOnly: isReadOnly,
+          onFilteringTextInputFormatter: inputFormatters,
+          maxCharLength: maxLength,
+          borderColor: errorText != null
+              ? Colors.red.shade300
+              : null, // Show red border on error
         ),
         if (errorText != null) ...[
           SizedBox(height: 6.h),

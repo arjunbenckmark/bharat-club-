@@ -565,7 +565,7 @@ class ProfileScreen extends GetView<ProfileController> {
               children: [
                 Expanded(
                   child: Text(
-                    "Professional Information",
+                    "Professional Details",
                     style: getTextRegular(size: 20.sp, colors: Colors.black87),
                   ),
                 ),
@@ -686,7 +686,7 @@ class ProfileScreen extends GetView<ProfileController> {
                 SizedBox(width: 12.w),
                 Expanded(
                   child: Text(
-                    "Device Information",
+                    "Device Details",
                     style: getTextRegular(size: 20.sp, colors: Colors.black87),
                   ),
                 ),

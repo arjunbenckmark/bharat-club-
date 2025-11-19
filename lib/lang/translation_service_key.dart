@@ -33,15 +33,15 @@ const String sOldPasswordHint = "Please enter the old password";
 const String sTermsAndConditions = 'Agree To Terms';
 
 ///UserName
-const String sUserName = "user_name";
-const String sUserNameHint = "user_name";
+const String sUserName = "User Name";
+const String sUserNameHint = " Please enter User Name";
 const String sUserNameError = "user_name_error";
 
 
 ///Email
 const String sEmail = "email";
 const String sNoOfPerson = "No of person";
-const String sEmailHint = "email";
+const String sEmailHint = "Please enter your email";
 const String sEmailError = "email_error";
 const String sEmailErrorValid = "email is required";
 
@@ -54,7 +54,7 @@ const String sConfirmPasswordErrorValid = "confirm_password_error_valid";
 
 ///Phone Number
 const String sPhoneNumber = "phone_number";
-const String sPhoneNumberHint = "phone_number";
+const String sPhoneNumberHint = "Please enter your phone number";
 const String sPhoneNumberError = "Phone number is required";
 const String sPhoneNumberErrorValid = "phone_number_error_valid";
 

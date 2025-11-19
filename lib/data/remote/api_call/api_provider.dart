@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -55,21 +56,35 @@ class WebProvider extends GetConnect {
     return mResponse;
   }
 
-  Future<Response> postWithoutRequest(String action) async {
+Future<Response> postWithoutRequest(String action) async {
+  try {
     if (WebConstants.auth) {
       String tokenValue = await SharedPrefs().getUserToken();
-      debugPrint("tokenValue$tokenValue");
-      headers.addAll({'Authorization': "Bearer ${tokenValue}"});
+      debugPrint("tokenValue: $tokenValue");
+      headers.addAll({'Authorization': "Bearer $tokenValue"});
     }
-    debugPrint("url ==  ${WebConstants.baseUrlCommon + action}");
+    debugPrint("url == ${WebConstants.baseUrlCommon + action}");
+    debugPrint("headers: $headers");
+    
     allowAutoSignedCert = true;
-    var mResponse = post(
+    
+    var mResponse = await post(
       WebConstants.baseUrlCommon + action,
       "",
       headers: headers,
-    );
+    ).timeout(const Duration(seconds: 30));
+    
+    debugPrint("Response status: ${mResponse.statusCode}");
     return mResponse;
+    
+  } on TimeoutException catch (e) {
+    debugPrint("Timeout error: $e");
+    rethrow;
+  } catch (e) {
+    debugPrint("Error: $e");
+    rethrow;
   }
+}
 
   Future<Response> postWithRequestAndAttachment(
     String action,

@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:organization/utils/app_text.dart';
 import 'package:organization/app_theme/theme/app_theme.dart';
 
-
 class TextInputWidget extends StatefulWidget {
   final String placeHolder;
   final String hintText;
@@ -85,7 +84,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
         boxShadow: [
           if (_isFocused || widget.errorText != null)
             BoxShadow(
-              color: widget.errorText != null 
+              color: widget.errorText != null
                   ? Colors.red.withOpacity(0.2)
                   : AppColors.cAppColors.withOpacity(0.15),
               blurRadius: 8,
@@ -123,12 +122,11 @@ class _TextInputWidgetState extends State<TextInputWidget> {
           maxLengthEnforcement: MaxLengthEnforcement.none,
           maxLines: widget.maxLines,
           obscureText: widget.hidePassword ?? false,
-          inputFormatters: widget.onFilteringTextInputFormatter ?? <TextInputFormatter>[],
-          style: getTextMedium(
-            colors: AppColors.cAppColors,
-            size: 16.sp,
-          ),
-          textCapitalization: widget.textCapitalization ?? TextCapitalization.none,
+          inputFormatters:
+              widget.onFilteringTextInputFormatter ?? <TextInputFormatter>[],
+          style: getTextMedium(colors: AppColors.cAppColors, size: 16.sp),
+          textCapitalization:
+              widget.textCapitalization ?? TextCapitalization.none,
           decoration: InputDecoration(
             floatingLabelBehavior: (widget.showFloatingLabel ?? true)
                 ? FloatingLabelBehavior.auto
@@ -140,21 +138,14 @@ class _TextInputWidgetState extends State<TextInputWidget> {
               size: 15.sp,
             ),
             errorText: widget.errorText,
-            errorStyle: getTextRegular(
-              colors: Colors.red,
-              size: 12.sp,
-            ),
+            errorStyle: getTextRegular(colors: Colors.red, size: 12.sp),
             labelStyle: getTextRegular(
-              colors: _isFocused 
-                  ? AppColors.cAppColors 
-                  : Colors.grey.shade600,
+              colors: _isFocused ? AppColors.cAppColors : Colors.grey.shade600,
               size: 15.sp,
             ),
             floatingLabelStyle: getTextMedium(
-              colors: _isFocused 
-                  ? AppColors.cAppColors 
-                  : Colors.grey.shade600,
-              size: 14.sp,
+              colors: _isFocused ? AppColors.cAppColors : Colors.grey.shade600,
+              size: 13.sp, 
             ),
             prefixIcon: widget.prefixIcon == null
                 ? null
@@ -163,8 +154,8 @@ class _TextInputWidgetState extends State<TextInputWidget> {
                     child: Icon(
                       widget.prefixIcon,
                       size: 22.sp,
-                      color: _isFocused 
-                          ? AppColors.cAppColors 
+                      color: _isFocused
+                          ? AppColors.cAppColors
                           : Colors.grey.shade500,
                     ),
                   ),
@@ -181,8 +172,8 @@ class _TextInputWidgetState extends State<TextInputWidget> {
                       child: Icon(
                         widget.suffixIcon,
                         size: 22.sp,
-                        color: _isFocused 
-                            ? AppColors.cAppColors 
+                        color: _isFocused
+                            ? AppColors.cAppColors
                             : Colors.grey.shade600,
                       ),
                     ),
@@ -198,38 +189,35 @@ class _TextInputWidgetState extends State<TextInputWidget> {
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide(
                 color: widget.borderColor ?? AppColors.cAppColors,
-                width: 2.5.w,
+                width: 2.w, // Reduced from 2.5 to prevent cutting
               ),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: BorderSide(
-                color: Colors.red,
-                width: 1.5.w,
-              ),
+              borderSide: BorderSide(color: Colors.red, width: 1.5.w),
             ),
             focusedErrorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide(
                 color: Colors.red,
-                width: 2.5.w,
+                width: 2.w, // Reduced from 2.5
               ),
             ),
             disabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
-              borderSide: BorderSide(
-                color: Colors.grey.shade300,
-                width: 1.w,
-              ),
+              borderSide: BorderSide(color: Colors.grey.shade300, width: 1.w),
             ),
             filled: true,
-            fillColor: widget.isReadOnly == true 
-                ? Colors.grey.shade50 
+            fillColor: widget.isReadOnly == true
+                ? Colors.grey.shade50
                 : (_isFocused ? Colors.white : Colors.grey.shade50),
+            // FIXED: Increased vertical padding to prevent label cutting
             contentPadding: EdgeInsets.symmetric(
               horizontal: 16.w,
-              vertical: 18.h,
+              vertical: 20.h, // Increased from 18.h to 20.h
             ),
+            // FIXED: Added this to prevent label from being cut
+            floatingLabelAlignment: FloatingLabelAlignment.start,
           ),
         ),
       ),

@@ -153,24 +153,31 @@ class _SplashScreenState extends State<SplashScreen>
           ),
           child: Hero(
             tag: 'app_logo',
-            child: Image.asset(
-              ImageAssetsConstants.goParkingLogoJpg,
-              height: 100.h,
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  height: 100.h,
-                  width: 100.w,
-                  decoration: BoxDecoration(
-                    color: AppColors.cAppColors.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(20.r),
-                  ),
-                  child: Icon(
-                    Icons.business,
-                    size: 80.sp,
-                    color: AppColors.cAppColors,
-                  ),
-                );
-              },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(
+                12.r,
+              ), // 🔥 Rounded corners for image
+              child: Image.asset(
+                ImageAssetsConstants.goParkingLogoJpg,
+                height: 100.h,
+                fit: BoxFit
+                    .cover, // Optional, but helps image fill with rounded corners
+                errorBuilder: (context, error, stackTrace) {
+                  return Container(
+                    height: 100.h,
+                    width: 100.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.cAppColors.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(20.r),
+                    ),
+                    child: Icon(
+                      Icons.business,
+                      size: 80.sp,
+                      color: AppColors.cAppColors,
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         ),
