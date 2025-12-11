@@ -38,6 +38,8 @@ class HomeController extends GetxController {
   var beloBanner = 0.obs;
   RxList mDashboardBeloBannerList = [].obs;
   RxBool membershipStatus = false.obs;
+  RxBool membershipExpired = false.obs;
+  RxBool isLoading = true.obs; // NEW: Track loading state
   RxString membershipEndDate = "".obs;
   RxString photo = "".obs;
   RxString membershipType = "".obs;
@@ -91,6 +93,7 @@ class HomeController extends GetxController {
   }
 
   membershipTypeLoad() async {
+    isLoading.value = true; // Start loading
     NetworkUtils().checkInternetConnection().then((isInternetAvailable) async {
       if (isInternetAvailable) {
         WebResponseSuccess mWebResponseSuccess = await AllApiImpl()
@@ -109,7 +112,9 @@ class HomeController extends GetxController {
             await getBannerList();
           }
         }
+        isLoading.value = false; // Stop loading
       } else {
+        isLoading.value = false; // Stop loading
         AppAlert.showSnackBar(
           Get.context!,
           MessageConstants.noInternetConnection,
@@ -177,14 +182,18 @@ class HomeController extends GetxController {
               (mProfileResponse.data?.membershipEndDate ?? "").isEmpty
               ? ""
               : (mProfileResponse.data?.membershipEndDate ?? "");
+          
           if (membershipEndDate.value.isEmpty) {
             membershipStatus.value = false;
+            membershipExpired.value = true;
           } else {
             await SharedPrefs().setUserDetails(
               jsonEncode(mProfileResponse.data),
             );
 
             if (dateCompare(membershipEndDate.value)) {
+              // Membership is active
+              membershipExpired.value = false;
               photo.value =
                   (mProfileResponse.data?.userAttachments ?? []).isEmpty
                   ? ""
@@ -207,6 +216,10 @@ class HomeController extends GetxController {
               spouseName.value = (mProfileResponse.data?.pocFirstName ?? "");
               membershipId.value = (mProfileResponse.data?.membershipId ?? "");
               membershipStatus.value = true;
+            } else {
+              // Membership date has passed
+              membershipStatus.value = false;
+              membershipExpired.value = true;
             }
           }
         }
@@ -233,6 +246,19 @@ class HomeController extends GetxController {
     }
 
     return false;
+  }
+
+  void handleContactSupport() {
+    AppAlert.showSnackBar(
+      Get.context!,
+      'Please contact: clubbharat@gmail.com',
+    );
+  }
+
+  // Handle renew membership button
+  void handleRenewMembership() {
+    // Navigate to renewal page or show renewal options
+    Get.toNamed(AppRoutes.membershipExpired);
   }
 
   checkEventAppliedStatus(EventModule mEventModule) async {

@@ -13,7 +13,8 @@ import 'package:organization/common/widgets/menu_drawer.dart';
 import 'package:organization/common/widgets/section_header.dart';
 import 'package:organization/common/widgets/shimmer_box.dart';
 import 'package:organization/common/widgets/sponsor_item.dart';
-import 'package:organization/screens/home/view/home_controller.dart';
+import 'package:organization/screens/home/controller/home_controller.dart';
+import 'package:organization/screens/membership/view/membership_expiry.dart';
 import '../../../alert/app_alert.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -46,30 +47,50 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: const CustomAppBar(
-        title: 'Bharat Club',
-        showMenu: true,
-        showBack: false,
-      ),
-      drawer: const CustomMenuDrawer(),
-      body: RefreshIndicator(
-        onRefresh: _handleRefresh,
-        color: AppColors.secondaryGreen,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Obx(() {
-            if (controller.userName.value.isEmpty &&
-                controller.membershipType.value.isEmpty &&
-                controller.photo.value.isEmpty) {
-              return _buildShimmerLoading();
-            }
-            return _buildContent();
-          }),
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: const CustomAppBar(
+            title: 'Bharat Club',
+            showMenu: true,
+            showBack: false,
+          ),
+          drawer: const CustomMenuDrawer(),
+          body: _buildShimmerLoading(),
+        );
+      }
+
+      if (controller.membershipExpired.value) {
+        return Scaffold(
+          backgroundColor: AppColors.background,
+          body: SafeArea(
+            child: MembershipExpiredPage(
+              onContactPressed: () => controller.handleContactSupport(),
+              onRenewPressed: () => controller.handleRenewMembership(),
+            ),
+          ),
+        );
+      }
+
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: const CustomAppBar(
+          title: 'Bharat Club',
+          showMenu: true,
+          showBack: false,
         ),
-      ),
-    );
+        drawer: const CustomMenuDrawer(),
+        body: RefreshIndicator(
+          onRefresh: _handleRefresh,
+          color: AppColors.secondaryGreen,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: _buildContent(),
+          ),
+        ),
+      );
+    });
   }
 
   Widget _buildContent() {
@@ -105,10 +126,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
         // Events Section
         _buildEventsSection(),
-        SizedBox(height: 12.h), // Reduced from 16.h
+        SizedBox(height: 12.h),
         // Gallery Section
         _buildGallerySection(),
-        SizedBox(height: 12.h), // Reduced from 16.h
+        SizedBox(height: 12.h),
         // Sponsors Section
         _buildSponsorsCarousel(),
         SizedBox(height: 24.h),
@@ -117,19 +138,21 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildShimmerLoading() {
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.only(top: 16.h, bottom: 16.h),
-          child: const ProfileCardShimmer(),
-        ),
-        SectionShimmer(itemWidth: 280.w, itemHeight: 220.h, itemCount: 3),
-        SizedBox(height: 16.h),
-        SectionShimmer(itemWidth: 160.w, itemHeight: 200.h, itemCount: 5),
-        SizedBox(height: 16.h),
-        const SponsorShimmer(),
-        SizedBox(height: 24.h),
-      ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.only(top: 16.h, bottom: 16.h),
+            child: const ProfileCardShimmer(),
+          ),
+          SectionShimmer(itemWidth: 280.w, itemHeight: 220.h, itemCount: 3),
+          SizedBox(height: 16.h),
+          SectionShimmer(itemWidth: 160.w, itemHeight: 200.h, itemCount: 5),
+          SizedBox(height: 16.h),
+          const SponsorShimmer(),
+          SizedBox(height: 24.h),
+        ],
+      ),
     );
   }
 
@@ -155,10 +178,10 @@ class _HomeScreenState extends State<HomeScreen> {
               Get.toNamed(AppRoutes.events);
             },
           ),
-          SizedBox(height: 12.h), // Reduced from 16.h
+          SizedBox(height: 12.h),
           // Events List
           SizedBox(
-            height: 210.h, // Slightly reduced from 220.h for tighter look
+            height: 210.h,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -219,10 +242,10 @@ class _HomeScreenState extends State<HomeScreen> {
               Get.toNamed(AppRoutes.gallery);
             },
           ),
-          SizedBox(height: 12.h), // Reduced from 16.h
+          SizedBox(height: 12.h),
           // Gallery List
           SizedBox(
-            height: 168.h, // Reduced from 170.h for a more compact appearance
+            height: 168.h,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),

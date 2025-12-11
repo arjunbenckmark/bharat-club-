@@ -17,6 +17,7 @@ class AppRoutes {
   static const eventDetailOneScreen = '/eventDetailOneScreen';
   static const eventDetailTwoScreen = '/eventDetailTwoScreen';
   static const qrScreen = '/qrScreen';
+  static const membershipExpired = '/membershipExpired';
   static const qrCodeScanScreen = '/qrCodeScanScreen';
   static const qrSuccessScreen = '/qrSuccessScreen';
   // static const pinEntryPopup = '/pinEntryPopup';

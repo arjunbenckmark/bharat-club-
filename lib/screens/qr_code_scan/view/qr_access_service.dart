@@ -37,7 +37,6 @@ class QRAccessService {
         debugPrint('Response Message: ${responseData.message}');
 
         if (responseData.isAccessGranted) {
-          _showSuccessSnackbar();
           return true;
         } else if (responseData.isAccessDenied) {
           _showAccessDeniedSnackbar();
@@ -95,6 +94,7 @@ class QRAccessService {
       return false;
     }
   }
+
   static void _showLoadingDialog() {
     Get.dialog(
       WillPopScope(
@@ -161,27 +161,10 @@ class QRAccessService {
     }
   }
 
-  static void _showSuccessSnackbar() {
-    Get.snackbar(
-      'Access Granted',
-      'You can now scan QR codes',
-      snackPosition: SnackPosition.TOP,
-      backgroundColor: const Color(0xFF4CAF50),
-      colorText: Colors.white,
-      icon: const Icon(Icons.check_circle_rounded, color: Colors.white),
-      duration: const Duration(seconds: 2),
-      margin: const EdgeInsets.all(16),
-      borderRadius: 12,
-      isDismissible: true,
-      dismissDirection: DismissDirection.horizontal,
-      animationDuration: const Duration(milliseconds: 400),
-    );
-  }
-
   static void _showAccessDeniedSnackbar() {
     Get.snackbar(
       'Access Denied',
-      'You do not have permission to access QR scanner',
+      'You do not have permission to access the QR scanner.\nPlease contact: clubbharat@gmail.com',
       snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.error,
       colorText: Colors.white,
@@ -211,6 +194,7 @@ class QRAccessService {
       animationDuration: const Duration(milliseconds: 400),
     );
   }
+
   static void _showErrorSnackbar(String message) {
     Get.snackbar(
       'Error',

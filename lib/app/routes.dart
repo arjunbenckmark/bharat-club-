@@ -17,6 +17,7 @@ import 'package:organization/screens/forgot_password/view/forgot_password_view.d
 import 'package:organization/screens/gallery/view/gallery_screen.dart';
 import 'package:organization/screens/home/view/home_view.dart';
 import 'package:organization/screens/login/view/login_view.dart';
+import 'package:organization/screens/membership/view/membership_expiry.dart';
 import 'package:organization/screens/membership/view/membership_screen.dart';
 import 'package:organization/screens/privacy_policy/view/privacy_policy_view.dart';
 import 'package:organization/screens/profile/view/edit_account_screen.dart';
@@ -160,8 +161,8 @@ class AppPages {
       transition: Transition.rightToLeftWithFade,
     ),
     GetPage(
-      name: AppRoutes.membership,
-      page: () => MembershipDetailsScreen(),
+      name: AppRoutes.membershipExpired,
+      page: () => MembershipExpiredPage(),
       transition: Transition.rightToLeftWithFade,
     ),
   ];
